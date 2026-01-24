@@ -1,0 +1,23 @@
+# Core Dash dependencies
+dash==2.14.2
+dash-bootstrap-components==1.5.0
+plotly==5.18.0
+
+# Data handling
+pandas==2.1.4
+
+# Environment and configuration
+python-dotenv==1.0.0
+
+# API integrations
+openai>=2.2.0
+databricks-sdk==0.18.0
+requests==2.31.0
+
+# Audio processing
+pydub==0.25.1
+ffmpeg-python==0.2.0
+
+# Dash extensions for audio recording
+dash-extensions==1.0.4
+

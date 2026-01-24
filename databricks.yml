@@ -1,0 +1,72 @@
+# Databricks App Configuration
+# Pipeline Maintenance Demo for Enbridge
+
+# Resources configuration for the Databricks app
+resources:
+  apps:
+    pipeline_maintenance_demo:
+      name: pipeline-maintenance-demo
+      description: "AI-powered Pipeline Maintenance demonstration app for Enbridge"
+      
+      # App configuration
+      config:
+        # Command to start the application
+        command:
+          - "python"
+          - "app.py"
+        
+        # Environment variables
+        env:
+          # App configuration
+          - name: APP_PORT
+            value: "8050"
+          - name: APP_HOST
+            value: "0.0.0.0"
+          - name: DEBUG
+            value: "False"
+          
+          # Demo mode - set to False when using real endpoints
+          - name: DEMO_MODE
+            value: "True"
+          
+          # Databricks configuration (uncomment and configure when ready)
+          # - name: DATABRICKS_HOST
+          #   value: "{{secrets/pipeline-maintenance/databricks_host}}"
+          # - name: DATABRICKS_TOKEN
+          #   value: "{{secrets/pipeline-maintenance/databricks_token}}"
+          # - name: LLM_ENDPOINT
+          #   value: "/serving-endpoints/dbrx-instruct"
+          # - name: LLM_MODEL_NAME
+          #   value: "databricks-dbrx-instruct"
+          
+          # Transcription API configuration (uncomment when ready)
+          # - name: TRANSCRIPTION_ENDPOINT
+          #   value: "{{secrets/pipeline-maintenance/transcription_endpoint}}"
+          # - name: TRANSCRIPTION_API_KEY
+          #   value: "{{secrets/pipeline-maintenance/transcription_api_key}}"
+      
+      # Resource requirements
+      resources:
+        - name: cpu
+          value: "2"
+        - name: memory
+          value: "4Gi"
+      
+      # Files to include in the app
+      # All files in the repository will be included by default
+
+# Targets for different deployment environments
+targets:
+  development:
+    mode: development
+    default: true
+    workspace:
+      host: https://your-workspace.cloud.databricks.com
+  
+  production:
+    mode: production
+    workspace:
+      host: https://your-workspace.cloud.databricks.com
+      # Use service principal for production
+      # Configure via Databricks CLI: databricks configure --profile production
+

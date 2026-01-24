@@ -1,0 +1,54 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Audio files
+*.wav
+*.mp3
+*.m4a
+temp_audio/
+
+# Audio recordings - keep directory structure, ignore audio files
+audio_recordings/**/*.mp3
+audio_recordings/**/*.wav
+audio_recordings/**/*.webm
+!audio_recordings/.gitkeep
+
+# Logs
+*.log
+
